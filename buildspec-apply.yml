@@ -1,0 +1,17 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Terraform qurasdirilir..."
+      - sudo yum install -y yum-utils
+      - sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
+      - sudo yum -y install terraform
+  pre_build:
+    commands:
+      - terraform --version
+      - terraform init
+  build:
+    commands:
+      - echo "Terraform Apply ise salinir..."
+      - terraform apply -auto-approve tfplan
